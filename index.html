@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio website for Sheela Bharath Teja Reddy" />
+  <title>Sheela Bharath Teja Reddy</title>
+  <style>
+    :root{
+      --bg:#050816;
+      --bg2:#0b1020;
+      --panel:rgba(10,16,32,.62);
+      --panel2:rgba(16,24,44,.72);
+      --line:rgba(255,255,255,.10);
+      --text:#f3f6ff;
+      --muted:rgba(243,246,255,.72);
+      --soft:rgba(243,246,255,.06);
+      --accent:#8be9fd;
+      --accent2:#a78bfa;
+      --accent3:#65d6a6;
+      --shadow:0 24px 90px rgba(0,0,0,.35);
+      --radius:26px;
+      --max:1180px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 18% 18%, rgba(139,233,253,.13), transparent 20%),
+        radial-gradient(circle at 80% 16%, rgba(167,139,250,.14), transparent 22%),
+        radial-gradient(circle at 70% 78%, rgba(101,214,166,.10), transparent 20%),
+        linear-gradient(180deg, #040712 0%, #070c18 48%, #050816 100%);
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:-20%;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(139,233,253,.20), transparent 0 12%, transparent 20%),
+        radial-gradient(circle at 70% 15%, rgba(167,139,250,.18), transparent 0 10%, transparent 18%),
+        radial-gradient(circle at 60% 70%, rgba(101,214,166,.12), transparent 0 11%, transparent 20%);
+      filter: blur(40px);
+      pointer-events:none;
+      opacity:.55;
+      transform: translate3d(0,0,0);
+    }
+
+    #fluid{
+      position:fixed;
+      inset:0;
+      width:100%;
+      height:100%;
+      z-index:-2;
+      opacity:.95;
+    }
+
+    .noise{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:-1;
+      opacity:.08;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+    }
+
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(var(--max), calc(100% - 32px)); margin:0 auto}
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:20;
+      backdrop-filter:blur(18px);
+      background:linear-gradient(180deg, rgba(5,8,22,.78), rgba(5,8,22,.48));
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      padding:16px 0;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:max-content;
+    }
+
+    .mark{
+      width:44px;
+      height:44px;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      color:#06101b;
+      font-weight:900;
+      letter-spacing:.02em;
+      background:linear-gradient(135deg, rgba(139,233,253,1), rgba(167,139,250,1));
+      box-shadow:0 12px 30px rgba(139,233,253,.20);
+    }
+
+    .brand h1{
+      margin:0;
+      font-size:1rem;
+      line-height:1.1;
+      letter-spacing:.01em;
+    }
+
+    .brand p{
+      margin:3px 0 0;
+      color:var(--muted);
+      font-size:.9rem;
+    }
+
+    .links{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      justify-content:flex-end;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+
+    .links a{
+      padding:9px 13px;
+      border-radius:999px;
+      border:1px solid transparent;
+      transition:.18s ease;
+    }
+
+    .links a:hover{
+      background:rgba(255,255,255,.05);
+      border-color:rgba(255,255,255,.08);
+      color:var(--text);
+    }
+
+    .hero{
+      padding:44px 0 18px;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.25fr .85fr;
+      gap:20px;
+      align-items:stretch;
+    }
+
+    .glass{
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      border-radius:var(--radius);
+      backdrop-filter: blur(18px);
+    }
+
+    .hero-main{
+      padding:34px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero-main::after{
+      content:"";
+      position:absolute;
+      right:-50px;
+      top:-60px;
+      width:240px;
+      height:240px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(139,233,253,.16), transparent 68%);
+      pointer-events:none;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:9px 13px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.04);
+      color:var(--muted);
+      font-size:.92rem;
+      margin-bottom:18px;
+    }
+
+    .pulse{
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:var(--accent3);
+      box-shadow:0 0 0 7px rgba(101,214,166,.12);
+    }
+
+    h2.hero-title{
+      margin:0;
+      font-size:clamp(2.6rem, 6vw, 5.2rem);
+      line-height:.96;
+      letter-spacing:-.05em;
+      max-width:12ch;
+    }
+
+    .hero-copy{
+      margin:18px 0 0;
+      max-width:62ch;
+      color:var(--muted);
+      line-height:1.75;
+      font-size:1.03rem;
+    }
+
+    .cta-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:26px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:13px 18px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.04);
+      transition:transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+      font-weight:650;
+      letter-spacing:.01em;
+    }
+
+    .btn:hover{
+      transform:translateY(-2px);
+      background:rgba(255,255,255,.07);
+      border-color:rgba(139,233,253,.24);
+      box-shadow:0 14px 30px rgba(0,0,0,.18);
+    }
+
+    .btn.primary{
+      color:#07101a;
+      border:none;
+      background:linear-gradient(135deg, rgba(139,233,253,1), rgba(167,139,250,1));
+    }
+
+    .hero-side{
+      display:grid;
+      gap:14px;
+      padding:20px;
+    }
+
+    .float-card{
+      padding:18px;
+      border-radius:20px;
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.08);
+    }
+
+    .metric{
+      display:flex;
+      align-items:baseline;
+      gap:10px;
+    }
+
+    .metric strong{
+      font-size:2rem;
+      line-height:1;
+      letter-spacing:-.04em;
+    }
+
+    .metric span{
+      color:var(--muted);
+      font-size:.96rem;
+    }
+
+    .chip-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:14px;
+    }
+
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:9px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      color:#e8ecff;
+      font-size:.92rem;
+    }
+
+    .section{
+      padding:20px 0 0;
+    }
+
+    .section-head{
+      display:flex;
+      justify-content:space-between;
+      gap:14px;
+      align-items:flex-end;
+      margin-bottom:14px;
+    }
+
+    .section h3{
+      margin:0;
+      font-size:1.55rem;
+      letter-spacing:-.03em;
+    }
+
+    .section p.lead{
+      margin:0;
+      color:var(--muted);
+      line-height:1.7;
+      max-width:68ch;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:16px;
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns:repeat(2, 1fr);
+      gap:16px;
+    }
+
+    .card{
+      padding:22px;
+      border-radius:22px;
+      background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow:var(--shadow);
+      transition:transform .18s ease, border-color .18s ease, background .18s ease;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card:hover{
+      transform:translateY(-4px);
+      border-color:rgba(139,233,253,.18);
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+    }
+
+    .card h4{
+      margin:0 0 8px;
+      font-size:1.08rem;
+      letter-spacing:-.02em;
+    }
+
+    .card p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.7;
+    }
+
+    .meta{
+      color:rgba(243,246,255,.84);
+      font-size:.94rem;
+      margin-top:10px;
+    }
+
+    .stack{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:14px;
+    }
+
+    .tag{
+      padding:9px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      color:#eef3ff;
+      font-size:.9rem;
+      letter-spacing:.01em;
+    }
+
+    .timeline{
+      display:grid;
+      gap:14px;
+    }
+
+    .item{
+      display:grid;
+      grid-template-columns:18px 1fr;
+      gap:14px;
+      align-items:start;
+      padding:20px;
+      border-radius:22px;
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.08);
+    }
+
+    .dot{
+      width:12px;
+      height:12px;
+      margin-top:8px;
+      border-radius:50%;
+      background:linear-gradient(135deg, rgba(139,233,253,1), rgba(167,139,250,1));
+      box-shadow:0 0 0 8px rgba(139,233,253,.08);
+    }
+
+    .item h4{
+      margin:0 0 7px;
+      font-size:1.06rem;
+    }
+
+    .item .small{
+      color:var(--muted);
+      margin-bottom:10px;
+      line-height:1.55;
+    }
+
+    .item ul{
+      margin:0;
+      padding-left:18px;
+      color:rgba(243,246,255,.82);
+      line-height:1.7;
+    }
+
+    .cert-grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:16px;
+    }
+
+    .contact{
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:16px;
+      align-items:stretch;
+    }
+
+    .contact-list{
+      display:grid;
+      gap:12px;
+    }
+
+    .contact-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:16px 18px;
+      border-radius:18px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      color:var(--muted);
+    }
+
+    .contact-row strong{
+      color:var(--text);
+      font-weight:650;
+    }
+
+    .footer{
+      padding:28px 0 42px;
+      text-align:center;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+
+    @media (max-width: 980px){
+      .hero-grid,.grid-3,.grid-2,.cert-grid,.contact{
+        grid-template-columns:1fr;
+      }
+      .nav{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+      .links{
+        justify-content:flex-start;
+      }
+      .hero-main{
+        padding:26px;
+      }
+      h2.hero-title{
+        max-width:none;
+      }
+    }
+
+    @media (max-width: 640px){
+      .wrap{width:min(var(--max), calc(100% - 22px))}
+      .hero{
+        padding-top:24px;
+      }
+      .hero-main,.card,.item{
+        border-radius:20px;
+      }
+      .hero-main{
+        padding:22px;
+      }
+      .section h3{
+        font-size:1.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fluid"></canvas>
+  <div class="noise"></div>
+
+  <header class="topbar">
+    <div class="wrap nav">
+      <div class="brand">
+        <div class="mark">S</div>
+        <div>
+          <h1>Sheela Bharath Teja Reddy</h1>
+          <p>Software Intern Portfolio</p>
+        </div>
+      </div>
+      <nav class="links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="glass hero-main">
+          <div class="eyebrow"><span class="pulse"></span> Available for software and data roles</div>
+          <h2 class="hero-title">Sheela Bharath Teja Reddy</h2>
+          <p class="hero-copy">
+            Aspiring software intern focused on building practical systems, analyzing data, and shipping work that is clean, useful, and easy to review. Currently based in Hyderabad through GITAM University, with hands-on experience in Java, Python, SQL, and analytics.
+          </p>
+          <div class="cta-row">
+            <a class="btn primary" href="#projects">View Projects</a>
+            <a class="btn" href="#contact">Contact</a>
+            <a class="btn" href="mailto:sheelabharath1702@gmail.com">Email Me</a>
+          </div>
+        </div>
+
+        <aside class="glass hero-side">
+          <div class="float-card">
+            <div class="metric"><strong>2</strong><span>Internships completed</span></div>
+          </div>
+          <div class="float-card">
+            <div class="metric"><strong>3</strong><span>Featured projects</span></div>
+          </div>
+          <div class="float-card">
+            <div class="metric"><strong>7.64</strong><span>GITAM CGPA</span></div>
+          </div>
+          <div class="float-card">
+            <div style="color:var(--muted); line-height:1.7">
+              GITAM University<br>
+              Computer Science Engineering<br>
+              Hyderabad
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="section-head">
+        <div>
+          <h3>About</h3>
+          <p class="lead">A straightforward summary of who I am and what I actually work on.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h4>Profile</h4>
+          <p>I am a B.Tech Computer Science Engineering student at GITAM University Hyderabad with a strong interest in software development, data analysis, and applied machine learning.</p>
+        </div>
+        <div class="card">
+          <h4>Objective</h4>
+          <p>Aspiring software intern seeking an opportunity to learn, grow, and contribute technical skills to software development projects in a collaborative and fast-paced environment.</p>
+        </div>
+        <div class="card">
+          <h4>Focus</h4>
+          <p>I prefer practical work over flashy presentation: useful features, readable code, and projects that solve real problems.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section">
+      <div class="section-head">
+        <div>
+          <h3>Experience</h3>
+          <p class="lead">Two internships, two different angles on technical work.</p>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="item">
+          <div class="dot"></div>
+          <div>
+            <h4>Internship at CODTECH IT SOLUTIONS PVT LTD</h4>
+            <div class="small">04/2026 – 05/2026 | Hyderabad</div>
+            <ul>
+              <li>Developed Java-based applications using object-oriented programming concepts and efficient coding practices.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="item">
+          <div class="dot"></div>
+          <div>
+            <h4>Internship at ZIDIO DEVELOPMENT</h4>
+            <div class="small">Data Analyst Intern • 05/2025 – 07/2025 | Bangalore</div>
+            <ul>
+              <li>Used Python, Pandas, NumPy, and SQL to clean, preprocess, and analyze datasets.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="section-head">
+        <div>
+          <h3>Projects</h3>
+          <p class="lead">These are the strongest items from your resume, so they should lead the page.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h4>Employee Salary Prediction</h4>
+          <p>Engineered a machine learning pipeline using Random Forest and deployed it with Streamlit, enabling HR teams to generate accurate salary projections in real time and significantly reducing manual effort.</p>
+          <div class="stack">
+            <span class="tag">Python</span>
+            <span class="tag">Random Forest</span>
+            <span class="tag">Streamlit</span>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Quantum Random Number Generator</h4>
+          <p>Developed a QRNG-based secure key generation system to generate highly random and unpredictable keys for encryption and authentication, with emphasis on secure data handling and reliable generation.</p>
+          <div class="stack">
+            <span class="tag">Security</span>
+            <span class="tag">Cryptography</span>
+            <span class="tag">Key Generation</span>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Financial Fraud Detection</h4>
+          <p>Built a financial fraud detection model using machine learning classification algorithms to analyze transaction patterns, detect anomalies, and reduce fraudulent transactions through automated risk assessment.</p>
+          <div class="stack">
+            <span class="tag">Classification</span>
+            <span class="tag">Anomaly Detection</span>
+            <span class="tag">Risk Analysis</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="section-head">
+        <div>
+          <h3>Tools and Technical Skills</h3>
+          <p class="lead">Grouped in a way that reads like a real portfolio, not a checklist.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h4>Programming Languages</h4>
+          <p class="meta">Java, Python, Pandas, NumPy</p>
+          <div class="stack">
+            <span class="tag">Java</span>
+            <span class="tag">Python</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">NumPy</span>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Databases</h4>
+          <p class="meta">SQL, Relational Database Concepts</p>
+          <div class="stack">
+            <span class="tag">SQL</span>
+            <span class="tag">DBMS</span>
+            <span class="tag">Relational Design</span>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Software Development Practices</h4>
+          <p class="meta">OOP, SDLC, STLC</p>
+          <div class="stack">
+            <span class="tag">OOP</span>
+            <span class="tag">SDLC</span>
+            <span class="tag">STLC</span>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Analysis and Collaboration</h4>
+          <p class="meta">Power BI, Excel, VS Code, Git, GitHub</p>
+          <div class="stack">
+            <span class="tag">Power BI</span>
+            <span class="tag">Excel</span>
+            <span class="tag">VS Code</span>
+            <span class="tag">GitHub</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="certificates" class="section">
+      <div class="section-head">
+        <div>
+          <h3>Certificates</h3>
+          <p class="lead">Kept clean and direct, because clutter here adds no value.</p>
+        </div>
+      </div>
+      <div class="cert-grid">
+        <div class="card">
+          <h4>ZIDIO DEVELOPMENT</h4>
+          <p>Data Science and Analytics Training</p>
+        </div>
+        <div class="card">
+          <h4>CISCO</h4>
+          <p>Data Analytics Essentials</p>
+        </div>
+        <div class="card">
+          <h4>CODTECH IT SOLUTIONS PRIVATE LIMITED</h4>
+          <p>Java Programming</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="section">
+      <div class="section-head">
+        <div>
+          <h3>Education</h3>
+          <p class="lead">The key academic path that supports the internship submission.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h4>B.Tech, Computer Science Engineering</h4>
+          <p>Gandhi Institute of Technology and Management (GITAM) University Hyderabad</p>
+          <p class="meta">09/2022 – 04/2026 • CGPA: 7.64</p>
+        </div>
+        <div class="card">
+          <h4>Intermediate (M.P.C)</h4>
+          <p>Narayana Junior College</p>
+          <p class="meta">06/2020 – 05/2022 • 85%</p>
+        </div>
+        <div class="card">
+          <h4>High School (Class X, SSC)</h4>
+          <p>Sri Chaitanya Techno High School</p>
+          <p class="meta">06/2019 – 04/2020 • GPA: 10.0</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="section-head">
+        <div>
+          <h3>Contact</h3>
+          <p class="lead">The submission details are here, kept simple and readable.</p>
+        </div>
+      </div>
+      <div class="contact">
+        <div class="card">
+          <h4>Details</h4>
+          <div class="contact-list" style="margin-top:14px;">
+            <div class="contact-row"><strong>Email</strong><span>sheelabharath1702@gmail.com</span></div>
+            <div class="contact-row"><strong>Phone</strong><span>9347898172</span></div>
+            <div class="contact-row"><strong>Location</strong><span>Kadapa, Andhra Pradesh - 516310</span></div>
+            <div class="contact-row"><strong>LinkedIn</strong><span>Sheela Bharath</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Ready for Render</h4>
+          <p>Upload this single file to GitHub, connect it to Render as a static site, and submit the deployment link. No extra framework, no unnecessary complexity.</p>
+          <div class="cta-row" style="margin-top:18px;">
+            <a class="btn primary" href="mailto:sheelabharath1702@gmail.com">Send Mail</a>
+            <a class="btn" href="#top">Back to Top</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="footer">
+    Built for internship submission • Sheela Bharath Teja Reddy
+  </div>
+
+  <script>
+    const canvas = document.getElementById('fluid');
+    const ctx = canvas.getContext('2d');
+    let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const pointers = [{ x: 0, y: 0, vx: 0, vy: 0, r: 240 }];
+    const blobs = [];
+    const count = 18;
+
+    function resize() {
+      w = canvas.width = window.innerWidth * dpr;
+      h = canvas.height = window.innerHeight * dpr;
+      canvas.style.width = window.innerWidth + 'px';
+      canvas.style.height = window.innerHeight + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function rand(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    function makeBlob(seed) {
+      return {
+        x: rand(0, window.innerWidth),
+        y: rand(0, window.innerHeight),
+        r: rand(160, 340),
+        a: rand(.05, .14),
+        dx: rand(-.22, .22) * (seed % 2 ? 1 : -1),
+        dy: rand(-.18, .18) * (seed % 3 ? 1 : -1),
+        c: seed % 3 === 0 ? [139, 233, 253] : seed % 3 === 1 ? [167, 139, 250] : [101, 214, 166]
+      };
+    }
+
+    function init() {
+      blobs.length = 0;
+      for (let i = 0; i < count; i++) blobs.push(makeBlob(i));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      ctx.globalCompositeOperation = 'lighter';
+
+      blobs.forEach((b, i) => {
+        b.x += b.dx;
+        b.y += b.dy;
+
+        if (b.x < -b.r) b.x = window.innerWidth + b.r;
+        if (b.x > window.innerWidth + b.r) b.x = -b.r;
+        if (b.y < -b.r) b.y = window.innerHeight + b.r;
+        if (b.y > window.innerHeight + b.r) b.y = -b.r;
+
+        const grad = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+        grad.addColorStop(0, `rgba(${b.c[0]}, ${b.c[1]}, ${b.c[2]}, ${b.a})`);
+        grad.addColorStop(0.55, `rgba(${b.c[0]}, ${b.c[1]}, ${b.c[2]}, ${b.a * .35})`);
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      const p = pointers[0];
+      p.x += (p.tx - p.x) * .06;
+      p.y += (p.ty - p.y) * .06;
+      p.vx *= .92;
+      p.vy *= .92;
+
+      const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+      glow.addColorStop(0, 'rgba(255,255,255,.16)');
+      glow.addColorStop(.25, 'rgba(139,233,253,.14)');
+      glow.addColorStop(.55, 'rgba(167,139,250,.08)');
+      glow.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.globalCompositeOperation = 'source-over';
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', () => {
+      resize();
+      init();
+    });
+
+    window.addEventListener('pointermove', e => {
+      const p = pointers[0];
+      p.tx = e.clientX;
+      p.ty = e.clientY;
+      p.r = 280;
+    });
+
+    window.addEventListener('pointerleave', () => {
+      const p = pointers[0];
+      p.tx = window.innerWidth * .5;
+      p.ty = window.innerHeight * .2;
+      p.r = 220;
+    });
+
+    resize();
+    init();
+    pointers[0].x = window.innerWidth * .5;
+    pointers[0].y = window.innerHeight * .2;
+    pointers[0].tx = pointers[0].x;
+    pointers[0].ty = pointers[0].y;
+    draw();
+  </script>
+</body>
+</html>
